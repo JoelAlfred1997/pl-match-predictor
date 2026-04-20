@@ -11,7 +11,6 @@ from __future__ import annotations
 import warnings
 
 import joblib
-import numpy as np
 import pandas as pd
 from sklearn.calibration import CalibratedClassifierCV
 
@@ -114,9 +113,7 @@ def run_walkforward() -> pd.DataFrame:
                     }
                 )
             )
-        print(
-            f"  fold test={test_season} done ({len(models)} models, n_test={len(test)})"
-        )
+        print(f"  fold test={test_season} done ({len(models)} models, n_test={len(test)})")
 
     metrics_df = pd.DataFrame(records)
     preds_df = pd.concat(preds_rows, ignore_index=True)

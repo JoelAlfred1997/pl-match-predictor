@@ -37,7 +37,7 @@ class DixonColes:
         self.max_goals = max_goals
         self.rho = rho
 
-    def fit(self, matches: pd.DataFrame, *, half_life_days: float | None = 180.0) -> "DixonColes":
+    def fit(self, matches: pd.DataFrame, *, half_life_days: float | None = 180.0) -> DixonColes:
         df = matches.dropna(subset=["home_goals", "away_goals"]).copy()
         teams = sorted(set(df["home_team"]).union(df["away_team"]))
         n = len(teams)
@@ -89,8 +89,8 @@ class DixonColes:
         p = res.x
         self.teams_ = teams
         self.idx_ = idx
-        self.attack_ = dict(zip(teams, p[:n]))
-        self.defence_ = dict(zip(teams, p[n : 2 * n]))
+        self.attack_ = dict(zip(teams, p[:n], strict=True))
+        self.defence_ = dict(zip(teams, p[n : 2 * n], strict=True))
         self.home_adv_ = float(p[-2])
         self.mu_ = float(p[-1])
         self.converged_ = bool(res.success)
@@ -104,9 +104,7 @@ class DixonColes:
             + self.attack_.get(home_team, 0.0)
             + self.defence_.get(away_team, 0.0)
         )
-        nu = np.exp(
-            self.mu_ + self.attack_.get(away_team, 0.0) + self.defence_.get(home_team, 0.0)
-        )
+        nu = np.exp(self.mu_ + self.attack_.get(away_team, 0.0) + self.defence_.get(home_team, 0.0))
         return float(lam), float(nu)
 
     def score_matrix(self, home_team: str, away_team: str) -> np.ndarray:
@@ -131,5 +129,8 @@ class DixonColes:
 
     def predict_proba(self, matches: pd.DataFrame) -> np.ndarray:
         return np.vstack(
-            [self.outcome_proba(h, a) for h, a in zip(matches["home_team"], matches["away_team"])]
+            [
+                self.outcome_proba(h, a)
+                for h, a in zip(matches["home_team"], matches["away_team"], strict=True)
+            ]
         )

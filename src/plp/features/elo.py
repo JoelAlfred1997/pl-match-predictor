@@ -86,5 +86,5 @@ def compute_elo(matches: pd.DataFrame) -> pd.DataFrame:
     df["home_elo_pre"] = home_pre
     df["away_elo_pre"] = away_pre
     df["elo_diff"] = df["home_elo_pre"] - df["away_elo_pre"]
-    df["elo_win_prob"] = [_expected_score(h, a) for h, a in zip(home_pre, away_pre)]
+    df["elo_win_prob"] = [_expected_score(h, a) for h, a in zip(home_pre, away_pre, strict=True)]
     return df

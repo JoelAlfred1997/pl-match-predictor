@@ -15,7 +15,6 @@ Features produced (all strictly as-of pre-match):
 
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 
 from plp.features.elo import compute_elo

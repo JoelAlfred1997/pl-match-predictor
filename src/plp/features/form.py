@@ -165,10 +165,10 @@ def compute_h2h(matches: pd.DataFrame, window: int = 6) -> pd.DataFrame:
     for _pair_key, idx in df.groupby("_pair", sort=False).groups.items():
         sub = df.loc[idx]
         history: list[tuple[str, str, str]] = []  # (home_today, away_today, result)
-        for i, row in zip(sub.index, sub.itertuples(index=False)):
+        for i, row in zip(sub.index, sub.itertuples(index=False), strict=True):
             if history:
                 pts_from_home_pov = []
-                for hh, aa, res in history[-window:]:
+                for hh, _aa, res in history[-window:]:
                     if row.home_team == hh:
                         pts_from_home_pov.append({"H": 3, "D": 1, "A": 0}[res])
                     else:

@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
 import seaborn as sns
 from sklearn.metrics import confusion_matrix
 
@@ -31,7 +30,7 @@ def plot_metric_bar() -> None:
 def plot_confusion_matrices() -> None:
     preds = pd.read_parquet(REPORTS_DIR / "predictions.parquet")
     fig, axes = plt.subplots(1, 3, figsize=(13, 4))
-    for ax, model in zip(axes, ["bookmaker", "gbm_calibrated", "elo_only"]):
+    for ax, model in zip(axes, ["bookmaker", "gbm_calibrated", "elo_only"], strict=True):
         sub = preds[preds["model"] == model]
         y = sub["target"].to_numpy()
         pred = sub[["p_h", "p_d", "p_a"]].to_numpy().argmax(axis=1)
@@ -91,7 +90,9 @@ def plot_betting() -> None:
         y = sub["target"].to_numpy()
         odds = sub[["b365_h", "b365_d", "b365_a"]]
         res = simulate(probs, y, odds, kelly_fraction_mult=0.25, edge_threshold=0.03)
-        ax.plot(res["history"], label=f"{model} (ROI {res['roi']*100:+.1f}%, n_bets={res['n_bets']})")
+        ax.plot(
+            res["history"], label=f"{model} (ROI {res['roi']*100:+.1f}%, n_bets={res['n_bets']})"
+        )
         rows.append({"model": model, **{k: v for k, v in res.items() if k != "history"}})
     ax.axhline(100.0, color="k", ls=":")
     ax.set_xlabel("Match index (chronological, all held-out folds)")

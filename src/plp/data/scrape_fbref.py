@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 import requests
-from bs4 import BeautifulSoup, Comment
+from bs4 import BeautifulSoup
 
 from plp.paths import FBREF_HTML_DIR, ensure_dirs
 

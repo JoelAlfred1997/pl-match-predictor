@@ -1,4 +1,3 @@
-import numpy as np
 import pandas as pd
 
 from plp.features.elo import DEFAULT_ELO, compute_elo
@@ -7,12 +6,36 @@ from plp.features.elo import DEFAULT_ELO, compute_elo
 def _fake_matches():
     return pd.DataFrame(
         [
-            {"match_id": 0, "date": pd.Timestamp("2020-08-01"), "season": "2020-2021",
-             "home_team": "A", "away_team": "B", "home_goals": 2, "away_goals": 0, "result": "H"},
-            {"match_id": 1, "date": pd.Timestamp("2020-08-08"), "season": "2020-2021",
-             "home_team": "B", "away_team": "A", "home_goals": 1, "away_goals": 1, "result": "D"},
-            {"match_id": 2, "date": pd.Timestamp("2020-08-15"), "season": "2020-2021",
-             "home_team": "A", "away_team": "C", "home_goals": 0, "away_goals": 3, "result": "A"},
+            {
+                "match_id": 0,
+                "date": pd.Timestamp("2020-08-01"),
+                "season": "2020-2021",
+                "home_team": "A",
+                "away_team": "B",
+                "home_goals": 2,
+                "away_goals": 0,
+                "result": "H",
+            },
+            {
+                "match_id": 1,
+                "date": pd.Timestamp("2020-08-08"),
+                "season": "2020-2021",
+                "home_team": "B",
+                "away_team": "A",
+                "home_goals": 1,
+                "away_goals": 1,
+                "result": "D",
+            },
+            {
+                "match_id": 2,
+                "date": pd.Timestamp("2020-08-15"),
+                "season": "2020-2021",
+                "home_team": "A",
+                "away_team": "C",
+                "home_goals": 0,
+                "away_goals": 3,
+                "result": "A",
+            },
         ]
     )
 
@@ -43,15 +66,30 @@ def test_elo_no_leakage_for_current_match():
 
 def test_between_season_regression():
     rows = [
-        {"match_id": i, "date": pd.Timestamp("2020-08-01") + pd.Timedelta(days=i*7),
-         "season": "2020-2021", "home_team": "A", "away_team": "B",
-         "home_goals": 5, "away_goals": 0, "result": "H"}
+        {
+            "match_id": i,
+            "date": pd.Timestamp("2020-08-01") + pd.Timedelta(days=i * 7),
+            "season": "2020-2021",
+            "home_team": "A",
+            "away_team": "B",
+            "home_goals": 5,
+            "away_goals": 0,
+            "result": "H",
+        }
         for i in range(5)
     ]
     # One new-season match where A and B play again
     rows.append(
-        {"match_id": 5, "date": pd.Timestamp("2021-08-15"), "season": "2021-2022",
-         "home_team": "A", "away_team": "B", "home_goals": 1, "away_goals": 1, "result": "D"}
+        {
+            "match_id": 5,
+            "date": pd.Timestamp("2021-08-15"),
+            "season": "2021-2022",
+            "home_team": "A",
+            "away_team": "B",
+            "home_goals": 1,
+            "away_goals": 1,
+            "result": "D",
+        }
     )
     df = pd.DataFrame(rows)
     out = compute_elo(df)
